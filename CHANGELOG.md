@@ -1,5 +1,11 @@
 # Changelog
 
+## [2026.07.2] - 2026-12
+
+### Fixed
+
+- 适配 Home Assistant 2026.12：`EntityCategory` 改从 `homeassistant.const` 导入（旧路径 `homeassistant.components.sensor` 已不再导出该名称），修复 sensor 平台导入失败导致全部 Life Hub 实体 unavailable 的问题
+
 ## [2026.07.1] - 2026-07
 
 ### Changed

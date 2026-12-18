@@ -11,7 +11,8 @@ import logging
 from datetime import timedelta
 from typing import Any
 
-from homeassistant.components.sensor import SensorEntity, EntityCategory
+from homeassistant.components.sensor import SensorEntity
+from homeassistant.const import EntityCategory
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
