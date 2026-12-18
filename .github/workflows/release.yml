@@ -35,7 +35,7 @@ jobs:
           $src = "custom_components/life_hub"
           $dst = "life_hub.zip"
           if (Test-Path $dst) { Remove-Item $dst -Force }
-          Compress-Archive -Path $src -DestinationPath $dst
+          Compress-Archive -Path (Join-Path $src "*") -DestinationPath $dst
           Write-Host ("built " + $dst + " " + (Get-Item $dst).Length + " bytes")
           Get-ChildItem -Recurse $src -File | ForEach-Object { $_.FullName.Substring((Get-Location).Path.Length + 1) } | Select-Object -First 5
       - name: Create Release
