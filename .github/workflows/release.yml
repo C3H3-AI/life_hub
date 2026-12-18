@@ -29,8 +29,18 @@ jobs:
             if ($in) { $body += $line }
           }
           ($body -join "`n").Trim() | Set-Content release_body.txt
+      - name: Build life_hub.zip
+        shell: pwsh
+        run: |
+          $src = "custom_components/life_hub"
+          $dst = "life_hub.zip"
+          if (Test-Path $dst) { Remove-Item $dst -Force }
+          Compress-Archive -Path (Join-Path $src "*") -DestinationPath $dst
+          Write-Host ("built " + $dst + " " + (Get-Item $dst).Length + " bytes")
+          Get-ChildItem -Recurse $src -File | ForEach-Object { $_.FullName.Substring((Get-Location).Path.Length + 1) } | Select-Object -First 5
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           body_path: release_body.txt
           generate_release_notes: true
+          files: life_hub.zip
